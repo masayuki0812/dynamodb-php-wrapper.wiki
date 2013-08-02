@@ -1,1 +1,95 @@
-Welcome to the dynamodb-php-wrapper wiki!
+This module allows you to access DynamoDB more easily through interfaces shown below. Each interface is just a wrapper, so accepts same arguments original one does and you can get that information from [the document](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference//Welcome.html) provided by AWS if needed.
+
+This section assumes that:
+* There is a table named 'User', which has hash key named 'UserId' as Number.
+* There is a table named 'Friend', which has hash key named 'UserId' as Number and range key 'FriendUserId' as Number.
+
+## init
+First of all, DynamoDBWrapper needs to be instantiated like this: 
+```php
+<?php
+
+require_once '/path/to/aws-autoloader.php'; // provided by AWS
+require_once '/path/to/DynamoDBWrapper.php'; // this module
+
+$ddb = new DynamoDBWrapper(array(
+    'key'    => 'YOUR_KEY',
+    'secret' => 'YOUR_SECRET_KEY',
+    'region' => 'SOME_REGION'
+));
+```
+then, you can access DynamoDB through this instance.
+
+## get
+get() is a wrapper of [GetItem()](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference//API_GetItem.html) and will be used like this:
+```php
+<?php
+$key = array(
+    'UserId' => array('N' => 2),
+);
+$result = $ddb->get('User', $key);
+//Array
+//(
+//    [Name] => User2
+//    [UserId] => 2
+//)
+```
+## batchGet
+
+## query
+
+## scan
+
+## count
+
+## put
+put() is a wrapper of [putItem()](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference//API_PutItem.html) and will be used like this:
+```php
+<?php
+
+$item = array(
+    'UserId' => array('N' => 1),
+    'Name'   => array('S' => 'Masayuki Tanaka'),
+);
+$result = $ddb->put('User', $item);
+// true, if success
+```
+If it needs to be conditional, you can specify the expectation like this:
+```php
+<?php
+
+$item = array(
+    'UserId' => array('N' => 1),
+    'Name'   => array('S' => 'User1'),
+);
+$expected = array(
+    'UserId' => array('Exists' => false)
+);
+$result = $ddb->put('User', $item, $expected);
+// false, if UserId = 1 exists
+```
+## batchPut
+batchPut() is a wrapper of [BatchWriteItem()](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference//API_BatchWriteItem.html) with put requests and will be used like this:
+```php
+<?php
+
+$items = array(
+    array(
+        'UserId' => array('N' => 2),
+        'Name'   => array('S' => 'User2'),
+    ),
+    array(
+        'UserId' => array('N' => 3),
+        'Name'   => array('S' => 'User3'),
+    ),
+);
+$result = $ddb->batchPut('User', $items);
+// true, if success
+```
+## update
+
+## delete
+
+## batchDelete
+
+## createTable
