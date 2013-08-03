@@ -102,7 +102,21 @@ query can accept options as $options, such as Limit, ExclusiveStartKey, ScanInde
 ## scan
 
 ## count
+count is a wrapper of [Query](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference//API_Query.html) with _Select_ param as COUNT. This return the number of items query fetches and will be used like this:
+```php
+<?php
 
+$keyConditions = array(
+    'UserId' => array(
+        'AttributeValueList' => array(
+            array('N' => 2),
+        ),
+        'ComparisonOperator' => 'EQ'
+    ),
+);
+$result = $ddb->count('Friend', $keyConditions);
+// 5
+```
 ## put
 put is a wrapper of [putItem](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference//API_PutItem.html) and will be used like this:
 ```php
