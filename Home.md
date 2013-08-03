@@ -21,21 +21,54 @@ $ddb = new DynamoDBWrapper(array(
 then, you can access DynamoDB through this instance.
 
 ## get
-get() is a wrapper of [GetItem()](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference//API_GetItem.html) and will be used like this:
+get is a wrapper of [GetItem](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference//API_GetItem.html) and will be used like this:
 ```php
 <?php
 $key = array(
     'UserId' => array('N' => 2),
 );
 $result = $ddb->get('User', $key);
-//Array
-//(
-//    [Name] => User2
-//    [UserId] => 2
-//)
+/*
+Array
+(
+    [Name] => User2
+    [UserId] => 2
+)
+*/
 ```
 ## batchGet
+batchGet is a wrapper of [BatchGetItem](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference//API_BatchGetItem.html) and will be used like this:
+```php
+<?php
 
+$keys = array(
+    array(
+        'UserId' => array('N' => 2),
+    ),
+    array(
+        'UserId' => array('N' => 3),
+    ),
+);
+$result = $ddb->batchGet('User', $keys);
+/*
+Array
+(   
+    [0] => Array
+        (   
+            [Name] => Masayuki Tanaka
+            [UserId] => 2
+        )
+
+    [1] => Array
+        (   
+            [Name] => Masayuki Tanaka
+            [UserId] => 3
+        )
+
+)
+*/
+```
+batchGet can get more than 25 items by one call. This wrapper sends multiple requests to DynamoDb if needed, and merge them as a single result.
 ## query
 
 ## scan
@@ -43,7 +76,7 @@ $result = $ddb->get('User', $key);
 ## count
 
 ## put
-put() is a wrapper of [putItem()](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference//API_PutItem.html) and will be used like this:
+put is a wrapper of [putItem](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference//API_PutItem.html) and will be used like this:
 ```php
 <?php
 
@@ -69,7 +102,7 @@ $result = $ddb->put('User', $item, $expected);
 // false, if UserId = 1 exists
 ```
 ## batchPut
-batchPut() is a wrapper of [BatchWriteItem()](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference//API_BatchWriteItem.html) with put requests and will be used like this:
+batchPut is a wrapper of [BatchWriteItem](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference//API_BatchWriteItem.html) with put requests and will be used like this:
 ```php
 <?php
 
