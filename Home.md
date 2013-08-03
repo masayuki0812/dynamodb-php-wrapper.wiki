@@ -201,6 +201,8 @@ $result = $ddb->batchPut('User', $items);
 ## update
 update is a wrapper of [UpdateItem](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference//API_UpdateItem.html) and will be used like this:
 ```php
+<?php
+
 $key = array(
     'UserId' => array('N' => 2),
 );
