@@ -100,6 +100,43 @@ Array
 ```
 query can accept options as $options, such as Limit, ExclusiveStartKey, ScanIndexForward and IndexName. If you use SLI, IndexName must be included in options.
 ## scan
+scan is a wrapper of [Scan](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference//API_Scan.html) and will be used like this:
+```php
+<?php
+
+$filter = array(
+    'UserId' => array(
+        'AttributeValueList' => array(
+            array('N' => 1),
+        ),
+        'ComparisonOperator' => 'GT'
+    ),
+    'FriendUserId' => array(
+        'AttributeValueList' => array(
+            array('N' => 4),
+            array('N' => 5),
+        ),
+        'ComparisonOperator' => 'IN'
+    ),
+);
+$result = $ddb->scan('Friend', $filter);
+/*
+Array
+(
+    [0] => Array
+        (
+            [UserId] => 2
+            [FriendUserId] => 4
+        )
+    [1] => Array
+        (
+            [UserId] => 2
+            [FriendUserId] => 5
+        )
+    ...
+)
+*/
+```
 
 ## count
 count is a wrapper of [Query](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference//API_Query.html) with _Select_ param as COUNT. This return the number of items query fetches and will be used like this:
