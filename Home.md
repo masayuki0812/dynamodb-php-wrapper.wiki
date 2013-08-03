@@ -198,6 +198,7 @@ $items = array(
 $result = $ddb->batchPut('User', $items);
 // true, if success
 ```
+If the number of requests is more than 25, this module divides the requests and send them continuously until all of requests are completed.
 ## update
 update is a wrapper of [UpdateItem](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference//API_UpdateItem.html) and will be used like this:
 ```php
@@ -224,9 +225,9 @@ If operation needs to be conditional, you can specify the expectation as 3rd arg
 ```
 ## delete
 delete is a wrapper of [DeleteItem](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference//API_DeleteItem.html) and will be used like this:
+```php
 <?php
 
-```php
 $key = array(
     'UserId'       => array('N' => 2),
     'FriendUserId' => array('N' => 4),
@@ -242,5 +243,23 @@ Array
 ```
 If operation succeeded, the deleted item will be returned.
 ## batchDelete
+batchDelete is a wrapper of [BatchWriteItem](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference//API_BatchWriteItem.html) with put requests and will be used like this:
+```php
+<?php
 
+$keys = array(
+    array(
+        'UserId'       => array('N' => 2),
+        'FriendUserId' => array('N' => 3),
+    ),
+    array(
+        'UserId'       => array('N' => 2),
+        'FriendUserId' => array('N' => 4),
+    ),
+    ...
+);
+$result = $ddb->batchDelete('Friend', $keys);
+// true, if success
+```
+If the number of requests is more than 25, this module divides the requests and send them continuously until all of requests are completed.
 ## createTable
