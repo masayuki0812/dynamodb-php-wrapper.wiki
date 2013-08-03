@@ -292,3 +292,4 @@ $LSI = array(
 $result = $ddb->createTable('Friend', 'UserId', 'N', 'FriendUserId', 'N', $LSI);
 // Create a table 'Friend', which has a hash key 'UserId' as Number and a range key 'FriendUserId' and Local Secondary Index 'UserName' and 'CreatedAt'.
 ```
+After requested, it will wait for completion.
