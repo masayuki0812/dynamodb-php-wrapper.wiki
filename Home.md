@@ -211,7 +211,7 @@ $key = array(
 );
 $update = array(
     'Name' => array(
-        'Value' => array('S' => 'New User Name'),
+        'Value'  => array('S' => 'New User Name'),
         'Action' => 'PUT',
     ),
 );
@@ -281,12 +281,12 @@ If LSI is needed, it can be added like this:
 
 $LSI = array(
     array('name' => "UserName",
-        'type' => 'S',
-        'projection_type' => 'KEYS_ONLY'
+          'type' => 'S',
+          'projection_type' => 'KEYS_ONLY'
     ),
     array('name' => "CreatedAt",
-        'type' => 'S',
-        'projection_type' => 'KEYS_ONLY'
+          'type' => 'S',
+          'projection_type' => 'KEYS_ONLY'
     )
 );
 $result = $ddb->createTable('Friend', 'UserId', 'N', 'FriendUserId', 'N', $LSI);
