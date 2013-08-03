@@ -1,4 +1,6 @@
-This module, dynamodb-php-wrapper, allows you to access DynamoDB more easily through interfaces shown below. Each interface is just a wrapper, so accepts same arguments original one does and you can get that information from [the document](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference//Welcome.html) provided by AWS if needed.
+This module, dynamodb-php-wrapper, allows you to access DynamoDB more easily through interfaces shown below. 
+
+Each interface is just a wrapper, so accepts same arguments original one does and you can get that information from [the document](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference//Welcome.html) provided by AWS if needed.
 
 This section assumes that:
 * There is a table 'User', which has hash key 'UserId' as Number.
