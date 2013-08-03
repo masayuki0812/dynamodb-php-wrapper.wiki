@@ -58,19 +58,47 @@ Array
             [Name] => Masayuki Tanaka
             [UserId] => 2
         )
-
     [1] => Array
         (   
             [Name] => Masayuki Tanaka
             [UserId] => 3
         )
-
 )
 */
 ```
 batchGet can get more than 25 items by one call. This wrapper sends multiple requests to DynamoDb if needed, and merge them as a single result.
 ## query
+query is a wrapper of [Query](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference//API_Query.html) and will be used like this:
+```php
+<?php
 
+$keyConditions = array(
+    'UserId' => array(
+        'AttributeValueList' => array(
+            array('N' => 2),
+        ),
+        'ComparisonOperator' => 'EQ'
+    ),
+);
+$result = $ddb->query('Friend', $keyConditions);
+/*
+Array
+(
+    [0] => Array
+        (
+            [UserId] => 2
+            [FriendUserId] => 3
+        )
+    [1] => Array
+        (
+            [UserId] => 2
+            [FriendUserId] => 4
+        )
+    ...
+)
+*/
+```
+query can accept options as $options, such as Limit, ExclusiveStartKey, ScanIndexForward and IndexName. If you use SLI, IndexName must be included in options.
 ## scan
 
 ## count
