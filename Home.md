@@ -166,7 +166,7 @@ $item = array(
 $result = $ddb->put('User', $item);
 // true, if success
 ```
-If it needs to be conditional, you can specify the expectation like this:
+If operation needs to be conditional, you can specify the expectation like this:
 ```php
 <?php
 
@@ -199,7 +199,27 @@ $result = $ddb->batchPut('User', $items);
 // true, if success
 ```
 ## update
-
+update is a wrapper of [UpdateItem](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference//API_UpdateItem.html) and will be used like this:
+```php
+$key = array(
+    'UserId' => array('N' => 2),
+);
+$update = array(
+    'Name' => array(
+        'Value' => array('S' => 'New User Name'),
+        'Action' => 'PUT',
+    ),
+);
+$result = $ddb->update('User', $key, $update);
+/*
+Array
+(
+    [Name] => New User Name
+)
+*/
+If operation succeeded, the updated value will be returned.
+If operation needs to be conditional, you can specify the expectation as 3rd arg.
+```
 ## delete
 
 ## batchDelete
