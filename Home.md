@@ -1,8 +1,8 @@
 This module, dynamodb-php-wrapper, allows you to access DynamoDB more easily through interfaces shown below. Each interface is just a wrapper, so accepts same arguments original one does and you can get that information from [the document](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference//Welcome.html) provided by AWS if needed.
 
 This section assumes that:
-* There is a table named 'User', which has hash key named 'UserId' as Number.
-* There is a table named 'Friend', which has hash key named 'UserId' as Number and range key 'FriendUserId' as Number.
+* There is a table 'User', which has hash key 'UserId' as Number.
+* There is a table 'Friend', which has hash key 'UserId' as Number and range key 'FriendUserId' as Number.
 
 ## init
 First of all, DynamoDBWrapper needs to be instantiated like this: 
@@ -263,3 +263,30 @@ $result = $ddb->batchDelete('Friend', $keys);
 ```
 If the number of requests is more than 25, this module divides the requests and send them continuously until all of requests are completed.
 ## createTable
+createTable is a wrapper of [CreateTable](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference//API_CreateTable.html) and will be used like this:
+```php
+<?php
+
+$result = $ddb->createTable('User', 'UserId', 'N');
+// Create a table 'User', which has a hash key 'UserId' as Number.
+ 
+$result = $ddb->createTable('Friend', 'UserId', 'N', 'FriendUserId', 'N');
+// Create a table 'Friend', which has a hash key 'UserId' as Number and a range key 'FriendUserId' as Number.
+```
+If LSI is needed, it can be added like this:
+```php
+<?php
+
+$LSI = array(
+    array('name' => "UserName",
+        'type' => 'S',
+        'projection_type' => 'KEYS_ONLY'
+    ),
+    array('name' => "CreatedAt",
+        'type' => 'S',
+        'projection_type' => 'KEYS_ONLY'
+    )
+);
+$result = $ddb->createTable('Friend', 'UserId', 'N', 'FriendUserId', 'N', $LSI);
+// Create a table 'Friend', which has a hash key 'UserId' as Number and a range key 'FriendUserId' and Local Secondary Index 'UserName' and 'CreatedAt'.
+```
