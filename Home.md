@@ -223,7 +223,24 @@ If operation succeeded, the updated value will be returned.
 If operation needs to be conditional, you can specify the expectation as 3rd arg.
 ```
 ## delete
+delete is a wrapper of [DeleteItem](http://docs.aws.amazon.com/amazondynamodb/latest/APIReference//API_DeleteItem.html) and will be used like this:
+<?php
 
+```php
+$key = array(
+    'UserId'       => array('N' => 2),
+    'FriendUserId' => array('N' => 4),
+);
+$result = $ddb->delete('Friend', $key);
+/*
+Array
+(
+    [UserId] => 2
+    [FriendUserId] => 4
+)
+*/
+```
+If operation succeeded, the deleted item will be returned.
 ## batchDelete
 
 ## createTable
