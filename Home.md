@@ -27,7 +27,7 @@ get is a wrapper of [GetItem](http://docs.aws.amazon.com/amazondynamodb/latest/A
 ```php
 <?php
 $key = array(
-    'UserId' => array('N' => 2),
+    'UserId' => 2,
 );
 $result = $ddb->get('User', $key);
 /*
@@ -45,10 +45,10 @@ batchGet is a wrapper of [BatchGetItem](http://docs.aws.amazon.com/amazondynamod
 
 $keys = array(
     array(
-        'UserId' => array('N' => 2),
+        'UserId' => 2,
     ),
     array(
-        'UserId' => array('N' => 3),
+        'UserId' => 3,
     ),
 );
 $result = $ddb->batchGet('User', $keys);
@@ -57,12 +57,12 @@ Array
 (   
     [0] => Array
         (   
-            [Name] => Masayuki Tanaka
+            [Name] => User 2
             [UserId] => 2
         )
     [1] => Array
         (   
-            [Name] => Masayuki Tanaka
+            [Name] => User 3
             [UserId] => 3
         )
 )
@@ -75,12 +75,7 @@ query is a wrapper of [Query](http://docs.aws.amazon.com/amazondynamodb/latest/A
 <?php
 
 $keyConditions = array(
-    'UserId' => array(
-        'AttributeValueList' => array(
-            array('N' => 2),
-        ),
-        'ComparisonOperator' => 'EQ'
-    ),
+    'UserId' => 2,
 );
 $result = $ddb->query('Friend', $keyConditions);
 /*
@@ -107,19 +102,8 @@ scan is a wrapper of [Scan](http://docs.aws.amazon.com/amazondynamodb/latest/API
 <?php
 
 $filter = array(
-    'UserId' => array(
-        'AttributeValueList' => array(
-            array('N' => 1),
-        ),
-        'ComparisonOperator' => 'GT'
-    ),
-    'FriendUserId' => array(
-        'AttributeValueList' => array(
-            array('N' => 4),
-            array('N' => 5),
-        ),
-        'ComparisonOperator' => 'IN'
-    ),
+    'UserId'       => array('GT', 1),
+    'FriendUserId' => array('IN', array(4, 5)),
 );
 $result = $ddb->scan('Friend', $filter);
 /*
@@ -146,12 +130,7 @@ count is a wrapper of [Query](http://docs.aws.amazon.com/amazondynamodb/latest/A
 <?php
 
 $keyConditions = array(
-    'UserId' => array(
-        'AttributeValueList' => array(
-            array('N' => 2),
-        ),
-        'ComparisonOperator' => 'EQ'
-    ),
+    'UserId' => 2,
 );
 $result = $ddb->count('Friend', $keyConditions);
 // 5
@@ -162,8 +141,8 @@ put is a wrapper of [putItem](http://docs.aws.amazon.com/amazondynamodb/latest/A
 <?php
 
 $item = array(
-    'UserId' => array('N' => 1),
-    'Name'   => array('S' => 'Masayuki Tanaka'),
+    'UserId' => 1,
+    'Name'   => 'User N',
 );
 $result = $ddb->put('User', $item);
 // true, if success
@@ -173,8 +152,8 @@ If operation needs to be conditional, you can specify the expectation like this:
 <?php
 
 $item = array(
-    'UserId' => array('N' => 1),
-    'Name'   => array('S' => 'User1'),
+    'UserId' => 1,
+    'Name'   => 'User 1',
 );
 $expected = array(
     'UserId' => array('Exists' => false)
@@ -189,12 +168,12 @@ batchPut is a wrapper of [BatchWriteItem](http://docs.aws.amazon.com/amazondynam
 
 $items = array(
     array(
-        'UserId' => array('N' => 2),
-        'Name'   => array('S' => 'User2'),
+        'UserId' => 2,
+        'Name'   => 'User2',
     ),
     array(
-        'UserId' => array('N' => 3),
-        'Name'   => array('S' => 'User3'),
+        'UserId' => 3,
+        'Name'   => 'User3',
     ),
 );
 $result = $ddb->batchPut('User', $items);
@@ -207,13 +186,10 @@ update is a wrapper of [UpdateItem](http://docs.aws.amazon.com/amazondynamodb/la
 <?php
 
 $key = array(
-    'UserId' => array('N' => 2),
+    'UserId' => 2,
 );
 $update = array(
-    'Name' => array(
-        'Value'  => array('S' => 'New User Name'),
-        'Action' => 'PUT',
-    ),
+    'Name' => array('PUT', 'New User Name')
 );
 $result = $ddb->update('User', $key, $update);
 /*
@@ -231,8 +207,8 @@ delete is a wrapper of [DeleteItem](http://docs.aws.amazon.com/amazondynamodb/la
 <?php
 
 $key = array(
-    'UserId'       => array('N' => 2),
-    'FriendUserId' => array('N' => 4),
+    'UserId'       => 2,
+    'FriendUserId' => 4,
 );
 $result = $ddb->delete('Friend', $key);
 /*
@@ -251,12 +227,12 @@ batchDelete is a wrapper of [BatchWriteItem](http://docs.aws.amazon.com/amazondy
 
 $keys = array(
     array(
-        'UserId'       => array('N' => 2),
-        'FriendUserId' => array('N' => 3),
+        'UserId'       => 2,
+        'FriendUserId' => 3,
     ),
     array(
-        'UserId'       => array('N' => 2),
-        'FriendUserId' => array('N' => 4),
+        'UserId'       => 2,
+        'FriendUserId' => 4,
     ),
     ...
 );
@@ -269,11 +245,14 @@ createTable is a wrapper of [CreateTable](http://docs.aws.amazon.com/amazondynam
 ```php
 <?php
 
-$result = $ddb->createTable('User', 'UserId', 'N');
-// Create a table 'User', which has a hash key 'UserId' as Number.
+$result = $ddb->createTable('User', 'UserId');
+// Create a table 'User', which has a hash key 'UserId' as STRING.
  
-$result = $ddb->createTable('Friend', 'UserId', 'N', 'FriendUserId', 'N');
-// Create a table 'Friend', which has a hash key 'UserId' as Number and a range key 'FriendUserId' as Number.
+$result = $ddb->createTable('User', 'UserId::N');
+// Create a table 'User', which has a hash key 'UserId' as NUMBER.
+ 
+$result = $ddb->createTable('Friend', 'UserId', 'FriendUserId');
+// Create a table 'Friend', which has a hash key 'UserId' as STRING and a range key 'FriendUserId' as STRING.
 ```
 If LSI is needed, it can be added like this:
 ```php
@@ -289,7 +268,7 @@ $LSI = array(
           'projection_type' => 'KEYS_ONLY'
     )
 );
-$result = $ddb->createTable('Friend', 'UserId', 'N', 'FriendUserId', 'N', $LSI);
-// Create a table 'Friend', which has a hash key 'UserId' as Number and a range key 'FriendUserId' and Local Secondary Index 'UserName' and 'CreatedAt'.
+$result = $ddb->createTable('Friend', 'UserId', 'FriendUserId', $LSI);
+// Create a table 'Friend', which has a hash key 'UserId' as STRING and a range key 'FriendUserId' as STRING and Local Secondary Index 'UserName' and 'CreatedAt' as both STRING.
 ```
 After requested, it will wait for completion.
