@@ -258,17 +258,19 @@ If LSI is needed, it can be added like this:
 ```php
 <?php
 
-$LSI = array(
-    array('name' => "UserName",
-          'type' => 'S',
-          'projection_type' => 'KEYS_ONLY'
-    ),
-    array('name' => "CreatedAt",
-          'type' => 'S',
-          'projection_type' => 'KEYS_ONLY'
+$options = array(
+    'LocalSecondaryIndexes' => array(
+        array('name' => "UserName",
+              'type' => 'S',
+              'projection_type' => 'KEYS_ONLY'
+        ),
+        array('name' => "CreatedAt",
+              'type' => 'S',
+              'projection_type' => 'KEYS_ONLY'
+        )
     )
 );
-$result = $ddb->createTable('Friend', 'UserId', 'FriendUserId', $LSI);
+$result = $ddb->createTable('Friend', 'UserId', 'FriendUserId', $options);
 // Create a table 'Friend', which has a hash key 'UserId' as STRING and a range key 'FriendUserId' as STRING and Local Secondary Index 'UserName' and 'CreatedAt' as both STRING.
 ```
 After requested, it will wait for completion.
