@@ -8,6 +8,8 @@ This section assumes that:
 
 ## init
 First of all, DynamoDBWrapper needs to be instantiated like this: 
+
+### In AWS v2.*
 ```php
 <?php
 
@@ -17,9 +19,28 @@ require_once '/path/to/DynamoDBWrapper.php'; // this module
 $ddb = new DynamoDBWrapper(array(
     'key'    => 'YOUR_KEY',
     'secret' => 'YOUR_SECRET_KEY',
-    'region' => 'SOME_REGION'
+    'region' => 'SOME_REGION',
+    'debug' => false
 ));
 ```
+
+### In AWS v3.*
+```php
+<?php
+
+require_once '/path/to/aws-autoloader.php'; // provided by AWS
+require_once '/path/to/DynamoDBWrapper.php'; // this module
+
+$ddb = new DynamoDBWrapper(array(
+    'credentials'    => array(
+        'key'    => 'YOUR_KEY',
+        'secret' => 'YOUR_SECRET_KEY',
+    ),
+    'region' => 'SOME_REGION',
+    'debug' => false
+));
+```
+
 then, you can access DynamoDB through this instance.
 
 ## get
